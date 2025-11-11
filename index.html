@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU Scheduling Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>CPU Scheduling Simulator</h1>
+        <form id="schedulingForm">
+            <label for="algorithm">Select Algorithm:</label>
+            <select id="algorithm" required>
+                <option value="sjf">Shortest Job First (SRTF)</option>
+                <option value="rr">Round Robin</option>
+            </select>
+
+            <label for="numProcesses">Number of Processes:</label>
+            <input type="number" id="numProcesses" min="1" required>
+
+            <div id="timeQuantumContainer" style="display: none;">
+                <label for="timeQuantum">Time Quantum:</label>
+                <input type="number" id="timeQuantum" min="1">
+            </div>
+
+            <button type="button" id="generateInputs">Generate Input Fields</button>
+
+            <div id="processInputs"></div>
+
+            <button type="submit">Compute and Display</button>
+        </form>
+
+        <div id="results">
+            <h2>Results</h2>
+            <table id="processTable">
+                <thead>
+                    <tr>
+                        <th>Process</th>
+                        <th>AT</th>
+                        <th>BT</th>
+                        <th>CT</th>
+                        <th>TAT</th>
+                        <th>WT</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <div id="averages"></div>
+            <div id="ganttChart"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
